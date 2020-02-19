@@ -1,6 +1,6 @@
 # ヘルプ
 
-## <a name="a" id="a">メタデータ形式の一覧に対応していません</a>
+## <a name="no_metadataFormat">メタデータ形式の一覧に対応していません</a>
 
 OAI-PMHにおけるリクエスト ListMetadataFormats が、対応すべきメタデータ形式名を返しませんでした。
 
@@ -8,15 +8,15 @@ OAI-PMH仕様では、すくなくとも `oai_dc` には対応するよう求め
 
 また、junii2 対応の場合は metadataPrefix として「junii2」を返すようにしてください。
 
-## <a name="a" id="a">メタデータ名前空間が提供されていません
+## <a name="no_metadataNamespace">メタデータ名前空間が提供されていません</a>
 
 ListMetadataFormats リクエストに対する応答において、junii2 の metadataPrefix に対応する metadataNamespace が定義されていませんでした。
 
-## junii2 メタデータ形式に対応していません
+## <a name="junii2_unsupported">junii2 メタデータ形式に対応していません</a>
 
 ListMetadataFormats リクエストに対する応答として junii2 メタデータ形式が含まれていませんでした。
 
-## 名前空間URIが違います
+## <a name="junii2_namespace">名前空間URIが違います</a>
 
 ```
 This JuNii2 namespace ('http://ju.nii.ac.jp/junii2') is different with the latest one: http://irdb.nii.ac.jp/oai
@@ -24,7 +24,7 @@ This JuNii2 namespace ('http://ju.nii.ac.jp/junii2') is different with the lates
 
 junii2 名前空間URIが最新のものと異なっていることを示します。
 
-## メタデータ要素名または名前空間URIが違います
+## <a name="wrong_root_element">メタデータ要素名または名前空間URIが違います</a>
 
 ```
 Error: Element '{http://irdb.nii.ac.jp/oai}junii2': No matching global declaration available for the validation root. at :1.
@@ -34,7 +34,7 @@ Error: Element '{http://irdb.nii.ac.jp/oai}junii2': No matching global declarati
 
 要素名が junii2 となっていることを確認してください。 さらに、ListMetadataFormats レスポンスとメタデータ本体の名前空間URIに違いが出てしまっていないか確認してください。
 
-## junii2 の名前空間URIが提供されていません
+## <a name="no_junii2_namespace">junii2 の名前空間URIが提供されていません</a>
 
 メタデータのトップ要素 junii2 に対する名前空間URIが未定義です。
 
@@ -43,7 +43,7 @@ Error: Element '{http://irdb.nii.ac.jp/oai}junii2': No matching global declarati
 ```
 のように名前空間を明示的に指定するようにしてください。
 
-## 要素の出現順序が違います
+## <a name="sequence">要素の出現順序が違います</a>
 
 ```
 Error: Element '{http://irdb.nii.ac.jp/oai}description': This element is not expected. Expected is one of ( {http://irdb.nii.ac.jp/oai}fullTextURL, {http://irdb.nii.ac.jp/oai}issn, {http://irdb.nii.ac.jp/oai}NCID, {http://irdb.nii.ac.jp/oai}jtitle, {http://irdb.nii.ac.jp/oai}volume, {http://irdb.nii.ac.jp/oai}issue, {http://irdb.nii.ac.jp/oai}spage, {http://irdb.nii.ac.jp/oai}epage, {http://irdb.nii.ac.jp/oai}dateofissued, {http://irdb.nii.ac.jp/oai}source ). at :12.
@@ -55,7 +55,7 @@ Error: Element '{http://irdb.nii.ac.jp/oai}description': This element is not exp
 
 この順序が前後した場合に、上記エラーが報告されます。
 
-## ページ番号に数字以外の文字列が含まれています。
+## <a name="numberType">ページ番号に数字以外の文字列が含まれています。</a>
 
 ※2010年12月のjunii2スキーマ更新にともない、ページ番号はどのような形式の文字列であってもよいこととなりましたので、この警告は廃止されました。
 
@@ -67,11 +67,11 @@ Error: Element '{http://irdb.nii.ac.jp/oai}spage': 'L21605' is not a valid value
 
 上記で 'L21605' などとなっている個所に、全角文字が含まれていないことを確認することをおすすめします。
 
-## URIの形式が異なります
+## <a name="anyURI">URIの形式が異なります</a>
 
 URLの形式として許されない文字列を含んでいるなどの問題があります。
 
-## ISSNの形式が異なります
+## <a name="issnType">ISSNの形式が異なります</a>
 
 ```
 XML Schema error: Error: Element '{http://irdb.nii.ac.jp/oai}issn': '0029－0491' is not a valid value of the atomic type '{http://irdb.nii.ac.jp/oai}issnType'. at :7014.
@@ -81,7 +81,7 @@ ISSNは半角英数字およびハイフンのみが許されます。 全角文
 
 ※上記例では、ハイフンが全角文字となってしまっています。
 
-## 言語名の形式が異なります
+## <a name="languageType">言語名の形式が異なります</a>
 
 ```
 Error: Element '{http://irdb.nii.ac.jp/oai}language': 'chi/zho' is not a valid value of the union type '{http://irdb.nii.ac.jp/oai}languageType'. at :1.
@@ -89,7 +89,7 @@ Error: Element '{http://irdb.nii.ac.jp/oai}language': 'chi/zho' is not a valid v
 
 junii2 における言語名は通常、「ja」または「eng」などのような2桁もしくは3桁による言語コードとなります。
 
-### 著者名がカタカナ文字のみから構成されています
+## <a name="katakana_creator">著者名がカタカナ文字のみから構成されています</a>
 
 ```
 Creator 'タカク, マサオ' contains only Katakana characters.
@@ -97,7 +97,7 @@ Creator 'タカク, マサオ' contains only Katakana characters.
 
 junii2 ガイドラインにおいて、著者名を示す creator 要素に、著者名の別表記は出力しないことが求められています。 カタカナの みから構成される creator 要素は、この説明と矛盾する可能性があるため、警告として示しています。
 
-## 著者氏名の区切りがありません
+## <a name="no_comma_creator">著者氏名の区切りがありません</a>
 
 ```
 Creator '高久雅生' does not contain any separators between family and given name.
@@ -107,12 +107,12 @@ junii2 ガイドラインにおいて、個人著者氏名の区切りとして�
 
 ※なお、個人著者名と団体著者名の区別がつかないため、団体著者名に対しての警告は無視してください。
 
-## 分類記号の指定形式が違います
+## <a name="subjectType">分類記号の指定形式が違います</a>
 
-## format 要素の指定形式が違います
+## <a name="formatType">format 要素の指定形式が違います</a>
 
 format 要素の内容は、「application/pdf」など、事前に定義されているインターネットメディアタイプ（MIMEメディアタイプ）である必要があります。
 
-## NIIsubject 要素の内容に未知の内容があります
+## <a name="NIIsubject">NIIsubject 要素の内容に未知の内容があります</a>
 
 NIIsubject 要素の内容は、「教育・教育学」など、事前に定義されているメタデータ主題語彙集の中から選択する必要があります。 http://www.nii.ac.jp/metadata/manual/NII-category.pdf を参照のこと。
